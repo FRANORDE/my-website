@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import SpecularButton from '../components/reactbits/SpecularButton'
 import downloadIcon from '../assets/download-icon.svg'
+import webIcon from '../assets/web-icon.svg'
 
 type ProjectCardProps = {
   name: string
   description: string
   repo: string // format: "owner/repo"
+  site: string
   assetPattern: RegExp
 }
 
@@ -15,11 +17,19 @@ const projects: ProjectCardProps[] = [
     name: 'WaveR',
     description: 'Local music player.',
     repo: 'FRANORDE/WaveR',
+    // Placeholder: live once the domain and the subdomain are set up
+    site: 'https://waver.franorde.org',
     assetPattern: /^WaveR-Setup-.*\.exe$/,
   },
 ]
 
-function ProjectCard({ name, description, repo, assetPattern }: ProjectCardProps) {
+function ProjectCard({
+  name,
+  description,
+  repo,
+  site,
+  assetPattern,
+}: ProjectCardProps) {
   // Fallback: the releases page, replaced by the direct download once found
   const [href, setHref] = useState(`https://github.com/${repo}/releases/latest`)
 
@@ -75,6 +85,32 @@ function ProjectCard({ name, description, repo, assetPattern }: ProjectCardProps
             height={16}
           />
           Download
+        </SpecularButton>
+        <SpecularButton
+          size="md"
+          radius={8}
+          tint="#7c9cff"
+          tintOpacity={0.12}
+          textColor="#e6e8ee"
+          lineColor="#7c9cff"
+          baseColor="#3a4050"
+          intensity={1}
+          idleIntensity={0.35}
+          shineSize={12}
+          shineFade={40}
+          thickness={1.2}
+          glow={1}
+          aria-label={`Visit ${name} page`}
+          onClick={() => window.open(site, '_blank', 'noopener,noreferrer')}
+        >
+          <img
+            src={webIcon}
+            alt=""
+            aria-hidden="true"
+            width={16}
+            height={16}
+          />
+          Visit page
         </SpecularButton>
         <SpecularButton
           size="md"
