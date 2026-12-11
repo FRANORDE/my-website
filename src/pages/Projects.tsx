@@ -101,6 +101,7 @@ function ProjectCard({
           thickness={1.2}
           glow={1}
           aria-label={`Visit ${name} page`}
+          className="visit-link"
           onClick={() => window.open(site, '_blank', 'noopener,noreferrer')}
         >
           <img

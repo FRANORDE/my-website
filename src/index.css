@@ -100,6 +100,11 @@ article p {
   transform: none;
 }
 
+/* The web icon has extra viewBox padding, so scale its glyph to match */
+.visit-link img {
+  transform: scale(1.5);
+}
+
 /* Scoop page */
 .scoop-page > h2 {
   margin-bottom: 0.5rem;
