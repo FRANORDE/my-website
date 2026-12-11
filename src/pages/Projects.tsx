@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import SpecularButton from '../components/reactbits/SpecularButton'
 import downloadIcon from '../assets/download-icon.svg'
 import webIcon from '../assets/web-icon.svg'
@@ -22,6 +22,19 @@ const projects: ProjectCardProps[] = [
     assetPattern: /^WaveR-Setup-.*\.exe$/,
   },
 ]
+
+function openInNewTab(url: string) {
+  window.open(url, '_blank', 'noopener,noreferrer')
+}
+
+function handleMiddleClick(event: MouseEvent<HTMLButtonElement>, url: string) {
+  if (event.button === 1) openInNewTab(url)
+}
+
+function preventMiddleClickScroll(event: MouseEvent<HTMLButtonElement>) {
+  // Stop the browser's autoscroll cursor on middle click
+  if (event.button === 1) event.preventDefault()
+}
 
 function ProjectCard({
   name,
@@ -52,6 +65,8 @@ function ProjectCard({
     // GitHub serves release assets as attachments, so the page stays put
     window.location.href = href
   }
+
+  const repoUrl = `https://github.com/${repo}`
 
   return (
     <article>
@@ -102,7 +117,9 @@ function ProjectCard({
           glow={1}
           aria-label={`Visit ${name} page`}
           className="visit-link"
-          onClick={() => window.open(site, '_blank', 'noopener,noreferrer')}
+          onClick={() => openInNewTab(site)}
+          onAuxClick={(event) => handleMiddleClick(event, site)}
+          onMouseDown={preventMiddleClickScroll}
         >
           <img
             src={webIcon}
@@ -129,9 +146,9 @@ function ProjectCard({
           glow={1}
           aria-label={`Open ${name} on GitHub`}
           className="github-link"
-          onClick={() =>
-            window.open(`https://github.com/${repo}`, '_blank', 'noopener,noreferrer')
-          }
+          onClick={() => openInNewTab(repoUrl)}
+          onAuxClick={(event) => handleMiddleClick(event, repoUrl)}
+          onMouseDown={preventMiddleClickScroll}
         >
           <svg
             aria-hidden="true"
