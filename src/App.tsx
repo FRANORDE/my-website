@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import Projects from './pages/Projects'
 import Scoop from './pages/Scoop'
 import Privacy from './pages/Privacy'
+import Licenses from './pages/Licenses'
 
 type NavItem = Extract<JellyRadioItem, { value: string }>
 
@@ -46,11 +47,15 @@ export default function App() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/scoop" element={<Scoop />} />
           <Route path="/privacy" element={<Privacy />} />
+          <Route path="/licenses" element={<Licenses />} />
         </Routes>
       </main>
       <footer>
         <span>© 2026 FRANORDE</span>
-        <Link to="/privacy">Privacy</Link>
+        <span className="footer-links">
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/licenses">Licenses</Link>
+        </span>
       </footer>
     </>
   )

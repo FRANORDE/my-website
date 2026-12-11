@@ -1,6 +1,6 @@
-# my-website
+# franorde.org
 
-My personal website and all its subdomains and pages
+My personal website and all its subdomains and pages. Check it out! [franorde.org](https://franorde.org)
 
 ## Thanks to
 
@@ -11,4 +11,4 @@ My personal website and all its subdomains and pages
 
 The code of this website is licensed under the [MIT License](../LICENSE).
 
-React Bits components are licensed under the [MIT + Commons Clause License Condition v1.0](../src/components/reactbits/LICENSE.md)
+Third-party notices are listed on the [Licenses page](https://franorde.org/licenses); the full texts live in [`src/licenses/`](../src/licenses/), including the [React Bits license](../src/licenses/reactbits-LICENSE.md).

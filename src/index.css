@@ -95,6 +95,11 @@ article p {
   gap: 0.75rem;
 }
 
+/* Keep the GitHub mark at its official size while pressed */
+.specular-button.github-link:active {
+  transform: none;
+}
+
 /* Scoop page */
 .scoop-page > h2 {
   margin-bottom: 0.5rem;
@@ -187,4 +192,20 @@ footer a:hover {
 .privacy-updated {
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.license-text {
+  padding: 1rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
 }
