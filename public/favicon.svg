@@ -1,9 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="74 72 360 360" xmlns:c2pa="http://c2pa.org/manifest">
   <!-- Black rounded background -->
   <rect x="74" y="72" width="360" height="360" rx="64" fill="#000"/>
-
-  <!-- Glyph centerlines: "~/FE". Drawn twice (wide gray, then narrow black)
-       so each letter looks like a hollow outline with a thick border. -->
   <defs>
     <g id="glyphs" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <!-- tilde -->
